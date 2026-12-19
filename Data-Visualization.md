@@ -29,7 +29,7 @@ Shape repeats color. Layout is deterministic for the same inputs and frame. Ther
 
 ## Interaction rules
 
-| Need | Solution | State in 1.3.0 |
+| Need | Solution | State in 1.4.0 |
 | :--- | :--- | :--- |
 | Filter relation | Choosing a list group fades other marks | Shipped |
 | Select account | Press a mark, or locate from the list; crosshairs show it | Shipped |
@@ -91,7 +91,7 @@ Neighboring categories were checked for protan, deutan and tritan vision and for
 
 The design evidence folder contains captures of the figure range, including small and large profiles up to 28,000 accounts, incomplete data, and the comparison sequence: `docs/design/evidence/figure-range.webp`, `u4-range-small.webp`, `u4-range-large.webp`, `u4-comparison.webp` and `u4-comparison.webm`.
 
-The isolated files in `docs/design/prototypes/` are design prototypes, not shipped features. The app's current figure is implemented from `src/domain/conjunction.ts` and `src/features/network/NetworkFigure.tsx`.
+The app's current figure is implemented from `src/domain/conjunction.ts` and `src/features/network/NetworkFigure.tsx`.
 
 ## Related pages
 

@@ -4,14 +4,14 @@ This page covers prerequisites, commands, local servers, checks and common devel
 
 ## Prerequisites
 
-- Node.js: `engines` allows `^22.22.2 || ^24.15.0 || >=26.0.0`. CI and deployment use Node 24. `CONTRIBUTING.md` says Node 24.15 or later.
+- Node.js: `engines` allows `^22.22.2 || ^24.15.0 || >=26.0.0`. CI tests Node 22, 24 and 26. Browser tests and deployment use Node 24.
 - npm
 - Git
 
 Playwright browser tests need Chromium installed once:
 
 ```bash
-npx playwright install chromium
+npx playwright install chromium webkit firefox
 ```
 
 ## Setup
@@ -38,7 +38,7 @@ npm run dev
 | `npm run test:watch` | Vitest watch mode |
 | `npm run test:coverage` | Vitest with v8 coverage and thresholds |
 | `npm run test:e2e` | Playwright against a fresh production build on port 4179 |
-| `npm run ci` | `type-check`, `lint`, `test:coverage`, `build`; also the Husky pre-commit hook |
+| `npm run ci` | `type-check`, `lint`, `test:coverage`, `build`, `check:size`; also the Husky pre-commit hook |
 | `npm run deploy` | `predeploy` builds, then `gh-pages -d dist` publishes manually |
 | `make <target>` | Shortcuts such as `make dev`, `make ci`, `make preview`, `make deploy` |
 
@@ -93,7 +93,7 @@ The wiki clone is separate from the main repository. Repository docs live in `do
 ## Common issues
 
 - **Port already in use:** stop the other server or pass a different strict port where supported.
-- **Playwright missing browser:** run `npx playwright install chromium`.
+- **Playwright missing browser:** run `npx playwright install chromium webkit firefox`.
 - **Font or CSP errors only after build:** check `vite.config.ts` policy directives and reload the preview, not just the dev server.
 - **Tests that need DOM:** add `// @vitest-environment jsdom` at the top of the file. Default environment is Node.
 - **MSW handlers matching unexpectedly:** order specific handlers before generic ones; MSW uses the first match.

@@ -29,7 +29,7 @@ A known risk is that warm paper with a terracotta accent is common in generated 
 
 ## What is shipped
 
-Version 1.3.0 contains design roadmap milestones U0 through U4:
+Version 1.4.0 contains design roadmap milestones U0 through U8:
 
 | Milestone | Status | What shipped |
 | :--- | :--- | :--- |
@@ -37,19 +37,21 @@ Version 1.3.0 contains design roadmap milestones U0 through U4:
 | U1 Brand and design system | Approved 2026-12-19 | Tokens, fonts, symbol, icons, components, both themes and system theme |
 | U2 Landing page | Approved 2026-12-19 | Start page, demo profile, metadata and social image |
 | U3 Workspace | Approved 2026-12-19 | App shell, addressable views, account browser, repositories, profile and settings |
-| U4 Developer Constellation | Ready for review | Production figure, selection, preview, zoom, pan and comparison sequence |
+| U4 Developer Constellation | Approved 2026-12-19 | Production figure, selection, preview, zoom, pan and comparison sequence |
+| U5 Motion and interaction | Approved 2026-12-19 | Page change, zoom movement, reviewed states |
+| U6 Mobile and browsers | Approved 2026-12-19, real phones open | Phone and landscape layouts, touch, tests in three engines |
+| U7 Production hardening | Approved 2026-12-19, screen reader open | Quality limits, text at 200 percent, license texts, shorter account list |
+| U8 Launch preparation | Approved 2026-12-19, not published | Images, recording, case study and entry drafts, outside of the app |
 
-U5 Motion and interaction, U6 Mobile and browsers, U7 Production hardening and U8 Launch preparation are not started. The authoritative milestone state lives in [DESIGN_ROADMAP.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/DESIGN_ROADMAP.md); this wiki summarizes it and does not maintain a parallel plan.
+The authoritative milestone state lives in [DESIGN_ROADMAP.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/DESIGN_ROADMAP.md); this wiki summarizes it and does not maintain a parallel plan.
 
 Open items from the design work:
 
 - A trademark search for the symbol before launch.
 - Native-speaker review of copy in five languages.
 - Measurement on a real mid-range phone; current performance evidence comes from desktop and slowed-CPU emulation.
-- Screen reader, Safari, Firefox and real-device testing in U6 and U7.
+- Testing on real phones and with screen readers.
 - Lighthouse SEO is 92 instead of the 95 acceptance target because the CSP blocks Lighthouse's own `robots.txt` check; search engines are not affected.
-
-One repository status line is out of date: `docs/design/ART_DIRECTION.md` still says the direction is a proposal awaiting approval, while `DESIGN_ROADMAP.md` records U0 as approved on 2026-12-19 and the implementation is in the app. The roadmap and shipped code are authoritative.
 
 ## Design principles
 

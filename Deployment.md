@@ -5,7 +5,7 @@ WhoDisGit is a static build hosted on GitHub Pages. Every push to `main` or `mas
 ## Live site
 
 - URL: `https://atacanymc.com.tr/WhoDisGit/`
-- Verified on 2026-12-19: HTTP 200, `<meta name="version" content="1.3.0">`, built asset hashes matching a local production build of commit `c0119ea`, Turkish as the default language, CSP meta tag present.
+- Verified on 2026-12-19: HTTP 200, `<meta name="version" content="1.4.0">`, asset names matching a local production build of commit `81dd32b`, Turkish as the default language, CSP meta tag present.
 - The demo route `#demo/network` opened the fictional demo profile with the demo notice, zero external requests and no page or console errors.
 - The contribution chart was not loaded during the check.
 
@@ -42,7 +42,8 @@ The deploy workflow builds and publishes on each push. It does not run the test 
 `.github/workflows/ci.yml` runs on push to `main` or `master`, pull requests and manual dispatch, with `contents: read`:
 
 - `lint-and-build` job: `npm ci`, `npm run type-check`, `npm run lint`, `npm run test:coverage`, `npm run build`, `npm audit --audit-level=high`, and a Python check for broken relative links in Markdown files.
-- `e2e` job: installs Chromium and runs `npm run test:e2e` against a fresh production preview on port 4179.
+- `lighthouse` and `visual` jobs: limits for the build, and screenshots compared with the target branch on pull requests.
+- `e2e` job: installs Chromium, WebKit or Firefox and runs `npm run test:e2e` against a fresh production preview on port 4179.
 
 See [Testing](Testing) and [Development Workflow](Development-Workflow).
 

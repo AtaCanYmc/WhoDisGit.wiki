@@ -1,6 +1,6 @@
 # Known Limitations
 
-This page separates verified limits of version 1.3.0 from planned work. For future milestones see [Roadmap](Roadmap) and [Design Roadmap](Design-Roadmap). For troubleshooting steps see [Troubleshooting](Troubleshooting).
+This page separates verified limits of version 1.4.0 from planned work. For future milestones see [Roadmap](Roadmap) and [Design Roadmap](Design-Roadmap). For troubleshooting steps see [Troubleshooting](Troubleshooting).
 
 ## Data and GitHub API limits
 
@@ -34,11 +34,12 @@ This page separates verified limits of version 1.3.0 from planned work. For futu
 
 ## Browser and device limits
 
-- **Tested browsers:** automated browser tests run on desktop Chromium and Pixel 7 mobile emulation. Safari and Firefox were not tested; the visual QA doc notes the installed browser builds did not match the Playwright version during that check.
+- **Tested browsers:** automated browser tests run in Chromium, WebKit and Firefox, with Pixel 7 and iPhone 15 emulation. Safari itself was checked by hand in the simulator of an iPhone 17 Pro, not on a real device or on a Mac.
 - **Real phones not measured:** performance and touch behavior were measured in headless Chromium, including slowed CPU emulation, not on a real phone. U4 real-device measurement is still open.
+- **Layout shift in the demo:** one CI run measured a shift of 0.133 on a simulated phone, above the limit of 0.1. Other runs measured 0, and the cause is open.
 - **Screen readers not tested:** VoiceOver, NVDA and TalkBack have not been tested. Accessibility audits are automated, not a conformance certification.
 - **Forced colors:** tested in Chromium emulation only, not in a real Windows high-contrast theme.
-- **Zoom:** 200 percent text zoom and testing with people with disabilities remain open.
+- **People:** testing with people with disabilities remains open.
 - **Offline:** there is no service worker. The app has a PWA manifest and icons but is not a full offline application; analyses still need GitHub API access.
 - **CSP only in production:** the dev server omits the policy. CSP behavior must be tested against a production build.
 - **Framing protection:** GitHub Pages cannot send custom headers and `frame-ancestors` is ignored in meta tags, so the site cannot prevent being framed.
@@ -53,7 +54,6 @@ This page separates verified limits of version 1.3.0 from planned work. For futu
 - **Marks are not a graph:** there are no links between other accounts because GitHub data does not provide them.
 - **Open visual points:** a selected account label can cover part of a disc label or curved label; with identical follower and following sets, one disc outline can hide the other, though both labels remain.
 - **Charts:** only current repository bars and the conjunction figure exist. The broader chart rules and palettes in the design docs describe future work.
-- **Motion:** the shipped comparison animation is the 900 ms conjunction sequence and interface transitions. The wider motion plan is U5 and not started.
 
 ## Security and privacy limits
 
@@ -62,15 +62,13 @@ This page separates verified limits of version 1.3.0 from planned work. For futu
 - **Legacy query usernames:** `?username=` links are sent to the host; hash routes after `#` are not.
 - **Third-party requests after consent:** avatars come from GitHub image hosts for real results; the contribution chart comes from `ghchart.rshah.org`. Demo data makes no external requests.
 - **No independent security certification:** the engineering audit is internal project documentation, not a third-party penetration test.
-- **CodeQL configuration:** `SECURITY.md` mentions CodeQL, but this repository has no CodeQL workflow file in `.github/workflows`, so its setup cannot be verified from repository files.
+- **CodeQL configuration:** CodeQL default setup is enabled in repository settings and reports on pull requests. No CodeQL workflow file is stored in `.github/workflows`, so the configuration lives in repository settings rather than versioned files.
 
 ## Brand and claims
 
 - **Trademark search open:** the conjunction symbol has not had a trademark search before launch.
-- **No design awards:** WhoDisGit has not received Awwwards or other design recognition. Launch material in U8 is not started and no entry has been submitted.
-- **Design prototypes are not features:** files in `docs/design/prototypes/` are isolated exploration files. Only behavior in `src/` and the production build is shipped.
-- **Stale banner:** `assets/banner.svg` in the repository is a legacy pre-Spectral Atlas banner with stale text. The current social image is `public/social.png`.
-- **Stale art direction status:** `docs/design/ART_DIRECTION.md` still says the direction awaits approval while the roadmap records U0 approved and the code is shipped.
+- **No design awards:** WhoDisGit has not received Awwwards or other design recognition. Drafts for entries exist in `docs/launch/`, and no entry has been submitted.
+- **Social image updates are manual:** `public/social.png` is the current Open Graph image. The GitHub repository social preview is uploaded in repository settings and is not stored in the repository.
 
 ## Related pages
 

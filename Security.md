@@ -1,6 +1,6 @@
 # Security
 
-WhoDisGit is a read-only static site with no backend. This page describes the controls verified in the repository at version 1.3.0, the data boundary and the known limits. It does not claim that the product is completely secure. The canonical policy is [SECURITY.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/SECURITY.md), with supporting evidence in [docs/ENGINEERING_AUDIT.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/docs/ENGINEERING_AUDIT.md).
+WhoDisGit is a read-only static site with no backend. This page describes the controls verified in the repository at version 1.4.0, the data boundary and the known limits. It does not claim that the product is completely secure. The canonical policy is [SECURITY.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/SECURITY.md), with supporting evidence in [docs/ENGINEERING_AUDIT.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/docs/ENGINEERING_AUDIT.md).
 
 ## Reporting a vulnerability
 
@@ -10,7 +10,7 @@ Report vulnerabilities privately. Do not open a public issue for a potential vul
 2. Include reproduction steps, affected browser or runtime and potential impact.
 3. The policy states that maintainers acknowledge receipt within 48 hours and provide remediation timelines before public disclosure.
 
-Security updates apply to the latest release line only. At version 1.3.0, only 1.3.0 is supported; versions below 1.0 are marked deprecated.
+Security updates apply to the latest release line only. At version 1.4.0, only 1.4.0 is supported; versions below 1.0 are marked deprecated.
 
 ## Data boundary
 
@@ -79,7 +79,8 @@ connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-a
 - CI runs `npm audit --audit-level=high`.
 - Unit tests cover URL safety, credential stripping, token redaction, CSV formula neutralization, Markdown escaping and snapshot validation.
 - Playwright tests run against the production build and fail on page errors, CSP violations or requests to unexpected hosts. They also check that a token in a URL is removed and never sent to the host or stored.
-- `SECURITY.md` lists CodeQL among vulnerability controls. The repository contains no CodeQL workflow file in `.github/workflows`, so this wiki cannot verify how CodeQL is enabled from repository files alone.
+- CodeQL default setup is enabled in repository settings and reports on pull requests. No CodeQL workflow file is stored in `.github/workflows`; the configuration lives in repository settings.
+- Workflow actions are pinned to full commit SHAs with readable version comments, and workflow permissions are restricted to the minimum each workflow needs.
 
 ## Threat model and residual risk
 

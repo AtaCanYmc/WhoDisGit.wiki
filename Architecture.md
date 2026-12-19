@@ -2,7 +2,7 @@
 
 WhoDisGit is a static React single-page application. It has no backend: the browser calls `https://api.github.com` directly and keeps preferences and snapshots in `localStorage`. Hosting is GitHub Pages, which cannot run server code or set custom headers.
 
-This page describes the actual source layers and includes ten diagrams verified against version 1.3.0 at commit `c0119ea`. Canonical repository document: [docs/ARCHITECTURE.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/docs/ARCHITECTURE.md).
+This page describes the actual source layers and includes ten diagrams verified against version 1.3.0 at commit `c0119ea`. Version 1.4.0 changed no layer. Canonical repository document: [docs/ARCHITECTURE.md](https://github.com/AtaCanYmc/WhoDisGit/blob/main/docs/ARCHITECTURE.md).
 
 ## Layers and ownership
 
@@ -261,7 +261,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  Push["Push or pull request to main"] --> CI["CI workflow: Node 24, npm ci"]
+  Push["Push or pull request to main"] --> CI["CI workflow: Node 22, 24 and 26, npm ci"]
   CI --> Job1["lint-and-build job"]
   CI --> Job2["e2e job"]
   Job1 --> TC["npm run type-check"]
@@ -282,7 +282,7 @@ flowchart TD
   Tag --> MajorTag["Workflow force-updates floating major tag v1"]
 ```
 
-CI jobs run independently on GitHub Actions. `npm run ci` locally runs type-check, lint, coverage tests and build, and is also the pre-commit hook. Audit and documentation link checks are additional CI steps. Deployment runs on each push to `main` or `master`, with `pages` concurrency enabled. Release Please uses `RELEASE_PLEASE_TOKEN` if provided, otherwise the repository `GITHUB_TOKEN`, with `contents: write` and `pull-requests: write` permissions. See [Deployment](Deployment) and [Release Process](Release-Process).
+CI jobs run independently on GitHub Actions. The `lint-and-build` job runs on Node 22, 24 and 26; `e2e` uses Node 24. `npm run ci` locally runs type-check, lint, coverage tests and build, and is also the pre-commit hook. Audit and documentation link checks run once on Node 24. Deployment runs on each push to `main` or `master`, with `pages` concurrency enabled. All third-party actions are pinned to full commit SHAs. Release Please uses `RELEASE_PLEASE_TOKEN` if provided, otherwise the repository `GITHUB_TOKEN`, with `contents: write`, `issues: write` and `pull-requests: write` permissions. A fine-grained `RELEASE_PLEASE_TOKEN` is required for release pull requests to trigger CI; `GITHUB_TOKEN`-authored pull request runs finish as `action_required` with no jobs. See [Deployment](Deployment) and [Release Process](Release-Process).
 
 ## Key architectural decisions
 

@@ -1,6 +1,6 @@
 # Project Structure
 
-This page maps the repository as it exists at version 1.3.0, commit `c0119ea`. For layer rules see [Architecture](Architecture). For local commands see [Local Development](Local-Development).
+This page maps the repository as it exists at version 1.4.0. For layer rules see [Architecture](Architecture). For local commands see [Local Development](Local-Development).
 
 ## Top level
 
@@ -8,7 +8,7 @@ This page maps the repository as it exists at version 1.3.0, commit `c0119ea`. F
 WhoDisGit/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
-│   ├── PULL_REQUEST_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
 │   ├── CODEOWNERS
 │   ├── dependabot.yml
 │   └── workflows/
@@ -18,12 +18,10 @@ WhoDisGit/
 ├── .husky/pre-commit
 ├── assets/
 │   ├── diagrams/*.svg
-│   ├── banner.svg
 │   └── landing-*.webp, network-*.webp, repositories-*.webp
 ├── docs/
 │   ├── design/
 │   │   ├── evidence/
-│   │   ├── prototypes/
 │   │   ├── tools/
 │   │   ├── ACCESSIBILITY.md
 │   │   ├── ART_DIRECTION.md
@@ -35,6 +33,11 @@ WhoDisGit/
 │   │   ├── MOTION_SPEC.md
 │   │   ├── PERFORMANCE_BUDGET.md
 │   │   └── VISUAL_QA.md
+│   ├── launch/
+│   │   ├── media/
+│   │   ├── AWARD_ENTRIES.md
+│   │   ├── CASE_STUDY.md
+│   │   └── MEDIA.md
 │   ├── API_INTEGRATION.md
 │   ├── ARCHITECTURE.md
 │   ├── DEPLOYMENT.md
@@ -155,17 +158,16 @@ src/
 `public/` contains:
 
 - `theme-init.js` for the pre-paint theme choice.
-- `manifest.json` with name, version 1.3.0, theme colors and icons.
+- `manifest.json` with name, the current version, theme colors and icons.
 - App icons in PNG and SVG, including maskable variants, favicon and Apple touch icon.
 - `social.png`, the current 1200 by 630 social banner used on the wiki Home page.
 
-Repository `assets/` contains README screenshots, architecture diagram SVGs and a legacy pre-Spectral Atlas `banner.svg` that is no longer current brand material.
+Repository `assets/` contains README screenshots and architecture diagram SVGs. The legacy pre-Spectral Atlas `banner.svg` was removed.
 
 ## Design artifacts
 
-- `docs/design/evidence/` holds baseline, U1 to U4 screenshots, recordings, range tests and comparisons used as milestone evidence.
-- `docs/design/prototypes/` holds isolated HTML, CSS and JS prototypes for design exploration. They are not part of the application build and are ignored by ESLint.
-- `docs/design/tools/` holds capture, contrast, font subsetting and social image scripts. `fixture.mjs` provides the deterministic fictional profile used for screenshots.
+- `docs/design/evidence/` holds baseline, U1 to U7 screenshots, recordings, range tests and comparisons used as milestone evidence.
+- `docs/design/tools/` holds capture, layout audit, font subsetting, social image and launch media scripts. `fixture.mjs` provides the deterministic fictional profile used for screenshots.
 
 ## Build and configuration files
 
